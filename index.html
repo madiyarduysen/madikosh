@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Go Out With Me? 🌹</title>
+    <style>
+        :root {
+            --bg-color: #fff5f6;
+            --card-bg: #ffffff;
+            --primary-pink: #ffb6c1;
+            --accent-rose: #e05275;
+            --rose-gold: #b76e79;
+            --text-dark: #4a3e3e;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            background-image: radial-gradient(#ffdae0 1px, transparent 1px);
+            background-size: 20px 20px;
+            color: var(--text-dark);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            padding: 20px;
+        }
+
+        .container {
+            background-color: var(--card-bg);
+            padding: 40px;
+            border-radius: 24px;
+            box-shadow: 0 10px 30px rgba(183, 110, 121, 0.15);
+            text-align: center;
+            max-width: 480px;
+            width: 100%;
+            border: 2px solid #ffe3e8;
+            transition: all 0.5s ease;
+            position: relative;
+        }
+
+        h1, h2 {
+            color: var(--accent-rose);
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+        }
+
+        .gif-container {
+            margin: 20px 0;
+            border-radius: 16px;
+            overflow: hidden;
+        }
+
+        .gif-container img {
+            width: 100%;
+            max-height: 220px;
+            object-fit: cover;
+            border-radius: 16px;
+        }
+
+        /* Stage 1: Buttons */
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            margin-top: 25px;
+            min-height: 80px;
+            position: relative;
+        }
+
+        button, .submit-btn {
+            background-color: var(--accent-rose);
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(224, 82, 117, 0.3);
+            transition: transform 0.2s ease, background-color 0.2s ease, font-size 0.2s ease, padding 0.2s ease;
+            outline: none;
+        }
+
+        button:hover, .submit-btn:hover {
+            background-color: #c93b5e;
+        }
+
+        #no-btn {
+            background-color: #9e9e9e;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Stage 2: Form Styles */
+        .stage {
+            display: none;
+            opacity: 0;
+            transition: opacity 0.5s ease-in-out;
+        }
+
+        .stage.active {
+            display: block;
+            opacity: 1;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--rose-gold);
+        }
+
+        .date-options {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .radio-tile {
+            flex: 1;
+            border: 2px solid #ffd1d9;
+            border-radius: 12px;
+            padding: 12px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-weight: 600;
+        }
+
+        .radio-tile:hover {
+            border-color: var(--accent-rose);
+        }
+
+        input[type="radio"] {
+            display: none;
+        }
+
+        input[type="radio"]:checked + .radio-tile {
+            background-color: #ffeef1;
+            border-color: var(--accent-rose);
+            color: var(--accent-rose);
+        }
+
+        input[type="time"] {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #ffd1d9;
+            border-radius: 12px;
+            font-size: 1rem;
+            color: var(--text-dark);
+            outline: none;
+            transition: border-color 0.2s ease;
+        }
+
+        input[type="time"]:focus {
+            border-color: var(--accent-rose);
+        }
+
+        .submit-btn {
+            width: 100%;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div id="stage1" class="stage active">
+            <h1>Will you go on a date with me? 🌹</h1>
+            <div class="gif-container">
+                <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExM3Z0Zml6M2tqZzR3ZWt6Zzhpd3RyZ3lyeDVxc3Bhcmd6ZXR4Ynp3OSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/L8KEO93N21nOA/giphy.gif" alt="Cute proposal gif">
+            </div>
+            <div class="btn-group">
+                <button id="yes-btn" onclick="goToStage2()">Yes!</button>
+                <button id="no-btn">No</button>
+            </div>
+        </div>
+
+        <div id="stage2" class="stage">
+            <h2>Yay! Pick a date and time! 🥰</h2>
+            
+            <form action="https://formspree.io/f/xqpkervy" method="POST">
+                <div class="form-group">
+                    <label>Select a Day:</label>
+                    <div class="date-options">
+                        <label style="flex: 1; margin: 0;">
+                            <input type="radio" name="selected_date" value="September 3rd" required checked>
+                            <div class="radio-tile">Sept 3rd</div>
+                        </label>
+                        <label style="flex: 1; margin: 0;">
+                            <input type="radio" name="selected_date" value="September 4th">
+                            <div class="radio-tile">Sept 4th</div>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="meet-time">Choose exact time:</label>
+                    <input type="time" id="meet-time" name="selected_time" value="18:00" required>
+                </div>
+
+                <button type="submit" class="submit-btn">Confirm Date ❤️</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById('no-btn');
+        const yesBtn = document.getElementById('yes-btn');
+        
+        let yesScale = 1;
+        let noScale = 1;
+        let noClickCount = 0;
+
+        const noPhrases = [
+            "Are you sure?",
+            "Think again!",
+            "You can't say no!",
+            "Really sure?",
+            "Give it another thought!",
+            "Are you absolutely positive?",
+            "Surely not!",
+            "Have a heart!",
+            "Don't be so cold!",
+            "Change your mind?"
+        ];
+
+        function moveNoButton() {
+            const padding = 20;
+            const btnWidth = noBtn.offsetWidth;
+            const btnHeight = noBtn.offsetHeight;
+            
+            const maxX = window.innerWidth - btnWidth - padding;
+            const maxY = window.innerHeight - btnHeight - padding;
+
+            const randomX = Math.max(padding, Math.floor(Math.random() * maxX));
+            const randomY = Math.max(padding, Math.floor(Math.random() * maxY));
+
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = `${randomX}px`;
+            noBtn.style.top = `${randomY}px`;
+
+            yesScale += 0.35;
+            noScale = Math.max(0.4, noScale - 0.08);
+
+            yesBtn.style.transform = `scale(${yesScale})`;
+            noBtn.style.transform = `scale(${noScale})`;
+
+            noBtn.textContent = noPhrases[noClickCount % noPhrases.length];
+            noClickCount++;
+        }
+
+        noBtn.addEventListener('mouseover', moveNoButton);
+        noBtn.addEventListener('click', moveNoButton);
+
+        function goToStage2() {
+            const stage1 = document.getElementById('stage1');
+            const stage2 = document.getElementById('stage2');
+
+            stage1.classList.remove('active');
+            
+            setTimeout(() => {
+                stage1.style.display = 'none';
+                stage2.style.display = 'block';
+                setTimeout(() => {
+                    stage2.classList.add('active');
+                }, 10);
+            }, 400);
+        }
+    </script>
+</body>
+</html>
